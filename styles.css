@@ -1,0 +1,276 @@
+<!DOCT/* ۱. ریست و باکس‌مدل استاندارد */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* ۲. متغیرهای طراحی */
+:root {
+    --color-bg: #0f172a;
+    --color-surface: #1e293b;
+    --color-text: #f8fafc;
+    --color-muted: #94a3b8;
+    --color-accent: #38bdf8;
+    --color-border: #334155;
+
+    --font-main: system-ui, -apple-system, "Segoe UI", sans-serif;
+    --space-sm: 0.75rem;
+    --space-md: 1.5rem;
+    --space-lg: 3rem;
+    --radius: 0.75rem;
+    --max-width: 68rem;
+}
+
+[data-theme="light"] {
+    --color-bg: #f8fafc;
+    --color-surface: #ffffff;
+    --color-text: #0f172a;
+    --color-muted: #475569;
+    --color-accent: #0284c7;
+    --color-border: #cbd5e1;
+}
+
+/* ۳. پایه صفحه */
+body {
+    font-family: var(--font-main);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.7;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ۴. هدر */
+header {
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    padding: var(--space-lg) var(--space-md);
+    text-align: center;
+}
+
+header h1 {
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+    margin-bottom: var(--space-sm);
+}
+
+header p {
+    color: var(--color-muted);
+    font-size: 1.05rem;
+}
+
+/* دکمه تم */
+.theme-toggle {
+    margin-top: var(--space-md);
+    padding: 0.5rem 1rem;
+    font-size: 1.25rem;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+    border-color: var(--color-accent);
+    transform: translateY(-2px);
+    outline: none;
+}
+
+/* ۵. منو */
+nav {
+    background-color: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+    padding: var(--space-sm) var(--space-md);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-md);
+    max-width: var(--max-width);
+    margin-inline: auto;
+}
+
+nav a {
+    color: var(--color-text);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.4rem 0.8rem;
+    border-radius: var(--radius);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+nav a:hover,
+nav a:focus-visible {
+    background-color: var(--color-surface);
+    color: var(--color-accent);
+    outline: none;
+}
+
+nav a[aria-current="page"] {
+    background-color: var(--color-surface);
+    color: var(--color-accent);
+}
+
+/* ۶. محتوای اصلی */
+main {
+    flex: 1;
+    width: 100%;
+    max-width: var(--max-width);
+    margin-inline: auto;
+    padding: var(--space-lg) var(--space-md);
+}
+
+section {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: var(--space-lg);
+    margin-bottom: var(--space-md);
+}
+
+section h2 {
+    font-size: 1.5rem;
+    margin-bottom: var(--space-sm);
+    color: var(--color-accent);
+}
+
+/* لیست مهارت‌ها */
+.skills-list {
+    list-style: none;
+    display: grid;
+    gap: 0.75rem;
+    margin-top: var(--space-md);
+}
+
+.skills-list li {
+    position: relative;
+    padding-inline-start: 1.75rem;
+    color: var(--color-text);
+}
+
+.skills-list li::before {
+    content: "✔";
+    position: absolute;
+    inset-inline-start: 0;
+    color: var(--color-accent);
+    font-weight: bold;
+}
+
+/* ۷. گرید پروژه‌ها */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: var(--space-md);
+    margin-top: var(--space-md);
+}
+
+.card {
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: var(--space-md);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-accent);
+}
+
+.card h3 {
+    color: var(--color-accent);
+    margin-bottom: 0.5rem;
+    font-size: 1.15rem;
+}
+
+.card p {
+    color: var(--color-muted);
+    font-size: 0.95rem;
+}
+/* ۸. فرم تماس */
+.contact-form {
+    display: grid;
+    gap: var(--space-md);
+    max-width: 32rem;
+    margin-top: var(--space-md);
+}
+
+.form-group {
+    display: grid;
+    gap: 0.4rem;
+}
+
+.form-group label {
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    color: var(--color-text);
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
+}
+
+.contact-form button {
+    justify-self: start;
+    padding: 0.75rem 1.75rem;
+    background-color: var(--color-accent);
+    color: #0f172a;
+    font-weight: 700;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.contact-form button:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+.form-status {
+    min-height: 1.5rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.form-status[data-state="error"] {
+    color: #f87171;
+}
+
+.form-status[data-state="success"] {
+    color: #4ade80;
+}
+
+/* ۹. پابرگ */
+footer {
+    background-color: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+    text-align: center;
+    padding: var(--space-md);
+    color: var(--color-muted);
+    font-size: 0.9rem;
+}
